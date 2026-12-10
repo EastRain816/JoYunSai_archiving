@@ -7,6 +7,7 @@
   --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   --latin: "Space Grotesk", "Pretendard", system-ui, sans-serif;
   --ease: cubic-bezier(.16, 1, .3, 1);
+  --tip: .5;
   color-scheme: dark;
 }
 
@@ -77,8 +78,14 @@ img { display: block; width: 100%; height: auto; }
   max-width: 1180px; margin: 0 auto;
   padding: 18vh clamp(20px, 4vw, 48px) 10vh;
 }
-.tl-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--hair); }
-.tl-line span { position: absolute; inset: 0 0 auto 0; height: 0; background: var(--fg); opacity: .7; }
+/*
+ * 가운데 선: 선 전체를 흰색으로 칠하고, 선 끝(--tip 높이) 아래는 회색 덮개로 가린다.
+ * 덮개는 position: sticky라서 스크롤과 같은 프레임에 브라우저가 직접 움직인다.
+ * 그래서 빠르게 스크롤해도 선 끝이 흔들리지 않고, 고정된 흰 점과 정확히 맞는다.
+ */
+.tl-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #adadad; overflow: clip; clip-path: inset(0); }
+.tl-cover { position: absolute; top: 0; left: 0; width: 100%; height: 200%; }
+.tl-cover span { position: sticky; top: calc(var(--tip) * 100svh); display: block; height: 50%; background: var(--hair); }
 
 .month { position: relative; text-align: center; margin: 0 0 12vh; }
 .month span {
@@ -101,7 +108,7 @@ img { display: block; width: 100%; height: auto; }
 .entry .node { grid-column: 2; grid-row: 1; justify-self: center; }
 
 .node { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--faint); background: var(--bg); transition: background 1s var(--ease), border-color 1s var(--ease); }
-.in .node { background: var(--fg); border-color: var(--fg); }
+.node.lit { background: var(--fg); border-color: var(--fg); }
 
 .ph { margin: 0; overflow: hidden; background: #0d0d0d; }
 .ph img {
@@ -109,6 +116,15 @@ img { display: block; width: 100%; height: auto; }
   transition: opacity 1.8s var(--ease), transform 2.4s var(--ease), filter 2.4s var(--ease);
 }
 .in .ph img { opacity: 1; transform: none; filter: none; }
+
+/* 여러 장: 스크롤하는 동안 화면에 고정, 사진만 교차 전환 */
+.pin { position: relative; margin: 0 0 22vh; }
+.pin-room { height: calc((var(--n) - 1) * 70svh); }
+.entry.multi { position: sticky; top: 0; height: 100svh; margin: 0; }
+.ph.stack { position: relative; aspect-ratio: 3 / 2; }
+.ph.stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.in .ph.stack img { transition: opacity 1.4s var(--ease), transform 2.4s var(--ease), filter 2.4s var(--ease); }
+.in .ph.stack img:not(.on) { opacity: 0; transform: scale(1.03); }
 
 .txt > * { opacity: 0; transform: translateY(16px); transition: opacity 1.4s var(--ease), transform 1.4s var(--ease); }
 .in .txt > * { opacity: 1; transform: none; }
@@ -193,6 +209,7 @@ img { display: block; width: 100%; height: auto; }
 
 /* ---------- mobile: line moves to the left ---------- */
 @media (max-width: 760px) {
+  :root { --tip: .3; }
   .timeline { padding: 12vh 20px 6vh; }
   .tl-line { left: 24px; }
   .month { text-align: left; margin: 0 0 8vh; padding-left: 28px; }
@@ -202,6 +219,9 @@ img { display: block; width: 100%; height: auto; }
   .entry .node, .entry.flip .node { grid-column: 1; grid-row: 1; justify-self: start; margin: 6px 0 0 -1px; }
   .entry .ph, .entry.flip .ph { grid-column: 2; grid-row: 1; }
   .entry .txt, .entry.flip .txt { grid-column: 2; grid-row: 2; text-align: left; padding-top: 22px; }
+  .pin { margin: 0 0 12vh; }
+  /* 모바일: 흰 점이 화면 위쪽 30% 지점에 오도록 고정 (그래야 사진과 글이 화면 안에 들어옴) */
+  .entry.multi, .entry.multi.flip { top: calc(var(--tip) * 100svh - 10.5px); height: auto; margin: 0; }
   .flip .memo { margin-left: 0; }
   .memo { font-size: 14.5px; }
   .closing-body p { font-size: 19px; }
