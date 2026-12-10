@@ -124,7 +124,7 @@ img { display: block; width: 100%; height: auto; }
 .closing { position: relative; padding: 6vh clamp(20px, 4vw, 48px) 26vh; text-align: center; }
 .closing::before { content: ""; display: block; width: 1px; height: 14vh; margin: 0 auto 12vh; background: linear-gradient(var(--hair), var(--fg)); }
 .closing-inner { max-width: 720px; margin: 0 auto; }
-.closing-label { font-size: 13px; letter-spacing: .3em; color: var(--dim); margin: 0 0 40px; padding-left: .3em; }
+.closing-label { font-size: clamp(17px, 1.6vw, 21px); letter-spacing: .08em; color: var(--dim); margin: 0 0 44px; word-break: keep-all; }
 .closing-body p { font-size: clamp(20px, 2.6vw, 32px); font-weight: 300; line-height: 1.7; letter-spacing: -0.03em; margin: 0; word-break: keep-all; }
 .closing-from { color: var(--dim); font-size: 14px; margin: 44px 0 64px; }
 .reveal > * { opacity: 0; transform: translateY(18px); transition: opacity 1.6s var(--ease), transform 1.6s var(--ease); }
