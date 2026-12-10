@@ -210,6 +210,14 @@ img { display: block; width: 100%; height: auto; }
 /* ---------- mobile: line moves to the left ---------- */
 @media (max-width: 760px) {
   :root { --tip: .3; }
+  /* 상단 글자 뒤에 검은 띠: 타임라인 선이 글자 밑으로 들어가면 아래쪽부터 서서히 가려진다 */
+  .bar {
+    mix-blend-mode: normal;
+    padding-bottom: 34px;
+    background: linear-gradient(#000 0, #000 55%, rgba(0, 0, 0, .85) 72%, rgba(0, 0, 0, 0) 100%);
+    pointer-events: none;
+  }
+  .bar a { pointer-events: auto; }
   .timeline { padding: 12vh 20px 6vh; }
   .tl-line { left: 24px; }
   .month { text-align: left; margin: 0 0 8vh; padding-left: 28px; }
