@@ -11,6 +11,9 @@ window.ARCHIVE = {
   team: "팀 이름",
   year: "2026",
 
+  // 맨 아래 제작자 표시
+  credit: "Designed & built by 곽동우",
+
   // 첫 화면
   hero: {
     image: "",                    // 단체 사진. 예: "photos/group.jpg"

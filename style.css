@@ -144,10 +144,15 @@ img { display: block; width: 100%; height: auto; }
 .line-btn:hover span { transform: translateX(4px); }
 
 .foot {
-  display: flex; justify-content: space-between;
-  padding: 28px clamp(20px, 4vw, 48px); border-top: 1px solid var(--hair);
-  font-family: var(--latin); font-size: 12px; color: var(--faint);
+  display: flex; justify-content: space-between; align-items: center; gap: 24px 40px; flex-wrap: wrap;
+  padding: 40px clamp(20px, 4vw, 48px); border-top: 1px solid var(--hair);
 }
+.credit { margin: 0; font-family: var(--latin); font-size: 13px; letter-spacing: .04em; color: var(--dim); }
+.logos { display: flex; align-items: center; gap: 24px; }
+.logos img { width: auto; opacity: .88; }
+.logo-hgu { height: 34px; }
+.logo-rc { height: 46px; }
+.logo-div { width: 1px; height: 34px; background: var(--faint); }
 
 /* ---------- guestbook ---------- */
 .gb { max-width: 760px; margin: 0 auto; padding: 150px clamp(20px, 4vw, 48px) 18vh; }
@@ -200,6 +205,10 @@ img { display: block; width: 100%; height: auto; }
   .flip .memo { margin-left: 0; }
   .memo { font-size: 14.5px; }
   .closing-body p { font-size: 19px; }
+  .foot { flex-direction: column; align-items: flex-start; gap: 24px; padding: 36px 20px 40px; }
+  .logo-hgu { height: 28px; }
+  .logo-rc { height: 38px; }
+  .logo-div { height: 28px; }
   .gb { padding-top: 110px; }
   .back { margin-bottom: 44px; }
   .form-foot { flex-direction: column-reverse; align-items: stretch; }

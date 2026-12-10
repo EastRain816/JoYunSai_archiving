@@ -19,6 +19,7 @@
   document.title = `${D.team} · ${D.year}`;
   document.querySelectorAll("[data-team]").forEach((el) => (el.textContent = D.team));
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = D.year));
+  document.querySelectorAll("[data-credit]").forEach((el) => (el.textContent = D.credit));
 
   /* ---------- 첫 화면 ---------- */
   $("#heroBg").style.backgroundImage = `url("${D.hero.image || placeholder("", 1600, 1000)}")`;
