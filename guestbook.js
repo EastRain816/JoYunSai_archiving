@@ -48,6 +48,9 @@
     form.reset();
     $("#gbCount").textContent = "0 / 500";
     await render();
+    form.text.blur();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("#gbTotal").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   });
 
   render();

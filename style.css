@@ -191,8 +191,10 @@ img { display: block; width: 100%; height: auto; }
 }
 .field input::placeholder, .field textarea::placeholder { color: var(--faint); }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--fg); }
-/* 500자가 한 번에 다 보이는 높이 (PC 약 10줄, 모바일 약 18줄) */
-.field textarea { height: 300px; line-height: 1.7; }
+/* 처음 화면에서 남기기 버튼까지 보이는 높이. 화면이 길수록 커지고, 넘치는 글은 칸 안에서 스크롤된다 */
+.field textarea { height: clamp(100px, calc(100svh - 640px), 300px); line-height: 1.7; }
+/* 남기기를 누른 뒤 목록으로 스크롤할 때 상단 글자에 가리지 않도록 */
+.gb-count { scroll-margin-top: 110px; }
 .form-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .counter { font-family: var(--latin); font-size: 12px; color: var(--faint); }
 .gb button.line-btn { background: transparent; color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; }
@@ -211,7 +213,7 @@ img { display: block; width: 100%; height: auto; }
 /* ---------- mobile: line moves to the left ---------- */
 @media (max-width: 760px) {
   :root { --tip: .3; }
-  .field textarea { height: 520px; }
+  .field textarea { height: clamp(100px, calc(100svh - 612px), 520px); }
   /* 상단 글자 뒤에 검은 띠: 타임라인 선이 글자 밑으로 들어가면 아래쪽부터 서서히 가려진다 */
   .bar {
     mix-blend-mode: normal;
