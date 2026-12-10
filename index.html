@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Archive</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="bar">
+    <a class="bar-mark" href="./" data-team></a>
+    <nav><a href="guestbook.html">방명록</a></nav>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-inner">
+      <p class="hero-year" data-year></p>
+      <h1 class="hero-title" id="heroTitle"></h1>
+      <p class="hero-sub" id="heroSub"></p>
+    </div>
+    <div class="hero-hint"><span id="heroHint"></span><i></i></div>
+  </section>
+
+  <main class="timeline" id="timeline">
+    <div class="tl-line"><span id="tlFill"></span></div>
+  </main>
+
+  <section class="closing" id="closing">
+    <div class="closing-inner reveal">
+      <p class="closing-label" id="closingTitle"></p>
+      <div class="closing-body" id="closingBody"></div>
+      <p class="closing-from" id="closingFrom"></p>
+      <a class="line-btn" href="guestbook.html">방명록 남기러 가기 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <footer class="foot"><span data-team></span><span data-year></span></footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
