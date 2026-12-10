@@ -24,12 +24,14 @@ window.ARCHIVE = {
   hero: {
     image: "",                    // 단체 사진. 예: "photos/group.jpg"
     title: "조윤사이와 함께한 시간들",
-    sub: "2026.03 — 2026.12",
+    sub: "2026.02 — 2026.12",
     scrollHint: "Scroll",
   },
 
   // 타임라인
   entries: [
+    { date: "2026-02-20", title: "팀 결성", src: "",
+      memo: "새 학기를 앞두고 조윤석 교수님 팀이 꾸려졌다. 단톡방에 처음 올라온 공지." },
     { date: "2026-03-07", title: "첫 모임", src: "",
       memo: "스무 명이 처음 한 강의실에 모였다. 다들 어색해서 자기소개만 한 시간." },
     { date: "2026-03-28", title: "봄 MT", src: "",

@@ -186,12 +186,13 @@ img { display: block; width: 100%; height: auto; }
 .field input, .field textarea {
   font: inherit; font-size: 16px; color: var(--fg);
   background: transparent; border: 0; border-bottom: 1px solid var(--faint);
-  padding: 10px 0 14px; border-radius: 0; resize: vertical;
+  padding: 10px 0 14px; border-radius: 0; resize: none;
   transition: border-color .5s var(--ease);
 }
 .field input::placeholder, .field textarea::placeholder { color: var(--faint); }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--fg); }
-.field textarea { min-height: 110px; line-height: 1.7; }
+/* 500자가 한 번에 다 보이는 높이 (PC 약 10줄, 모바일 약 18줄) */
+.field textarea { height: 300px; line-height: 1.7; }
 .form-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .counter { font-family: var(--latin); font-size: 12px; color: var(--faint); }
 .gb button.line-btn { background: transparent; color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; }
@@ -210,6 +211,7 @@ img { display: block; width: 100%; height: auto; }
 /* ---------- mobile: line moves to the left ---------- */
 @media (max-width: 760px) {
   :root { --tip: .3; }
+  .field textarea { height: 520px; }
   /* 상단 글자 뒤에 검은 띠: 타임라인 선이 글자 밑으로 들어가면 아래쪽부터 서서히 가려진다 */
   .bar {
     mix-blend-mode: normal;
