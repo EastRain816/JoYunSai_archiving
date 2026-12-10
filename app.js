@@ -16,7 +16,6 @@
   const pad = (n) => String(n).padStart(2, "0");
 
   /* ---------- 공통 텍스트 ---------- */
-  document.title = `${D.team} · ${D.year}`;
   document.querySelectorAll("[data-team]").forEach((el) => (el.textContent = D.team));
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = D.year));
   document.querySelectorAll("[data-credit]").forEach((el) => (el.textContent = D.credit));

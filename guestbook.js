@@ -5,7 +5,6 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  document.title = `방명록 · ${D.team}`;
   document.querySelectorAll("[data-team]").forEach((el) => (el.textContent = D.team));
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = D.year));
   document.querySelectorAll("[data-credit]").forEach((el) => (el.textContent = D.credit));

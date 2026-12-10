@@ -8,7 +8,8 @@
  *  3) entries는 날짜 순서와 상관없이 적어도 자동으로 정렬됩니다.
  */
 window.ARCHIVE = {
-  team: "팀 이름",
+  // 페이지 왼쪽 위 문구 (탭 제목은 index.html, guestbook.html의 <title>에서 바꿔요)
+  team: "조윤석 교수님 팀",
   year: "2026",
 
   // 맨 아래 제작자 표시
