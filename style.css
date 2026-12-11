@@ -121,7 +121,10 @@ img { display: block; width: 100%; height: auto; }
 .pin { position: relative; margin: 0 0 22vh; }
 .pin-room { height: calc((var(--n) - 1) * 70svh); }
 .entry.multi { position: sticky; top: 0; height: 100svh; margin: 0; }
-.ph.stack { position: relative; aspect-ratio: 3 / 2; }
+.ph.stack { position: relative; aspect-ratio: var(--ar, 3 / 2); }
+/* 세로 액자: 화면 높이를 넘지 않게 폭을 줄이고 가운데 선 쪽으로 붙인다 */
+.ph.stack[style] { width: min(100%, calc(76svh * var(--ar))); justify-self: end; }
+.entry.flip .ph.stack[style] { justify-self: start; }
 .ph.stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .in .ph.stack img { transition: opacity 1.4s var(--ease), transform 2.4s var(--ease), filter 2.4s var(--ease); }
 .in .ph.stack img:not(.on) { opacity: 0; transform: scale(1.03); }
@@ -234,6 +237,7 @@ img { display: block; width: 100%; height: auto; }
   .pin { margin: 0 0 12vh; }
   /* 모바일: 흰 점이 화면 위쪽 30% 지점에 오도록 고정 (그래야 사진과 글이 화면 안에 들어옴) */
   .entry.multi, .entry.multi.flip { top: calc(var(--tip) * 100svh - 10.5px); height: auto; margin: 0; }
+  .ph.stack[style], .entry.flip .ph.stack[style] { width: min(100%, calc((100svh - var(--tip) * 100svh - 190px) * var(--ar))); justify-self: start; }
   .flip .memo { margin-left: 0; }
   .memo { font-size: 14.5px; }
   .closing-body p { font-size: 19px; }

@@ -58,10 +58,13 @@
         const s = src || placeholder(`PHOTO ${pad(i + 1)} — ${k + 1}`, 1200, 800);
         return `<img src="${esc(s)}" alt="${k ? "" : alt}" ${k ? 'aria-hidden="true"' : ""} class="${k ? "" : "on"}" loading="lazy">`;
       }).join("");
+      /* ratio: "3/4" 처럼 적으면 그 비율의 액자로 (기본 3:2) */
+      const r = /^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/.exec(e.ratio || "");
+      const frame = r ? ` style="--ar:${r[1]} / ${r[2]}"` : "";
       html += `
       <div class="pin" style="--n:${list.length}">
         <article class="entry multi reveal-on ${i % 2 ? "flip" : ""}">
-          <figure class="ph stack">${imgs}</figure>${txt}
+          <figure class="ph stack"${frame}>${imgs}</figure>${txt}
         </article>
         <div class="pin-room" aria-hidden="true"></div>
       </div>`;
