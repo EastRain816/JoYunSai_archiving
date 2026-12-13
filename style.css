@@ -136,7 +136,7 @@ img { display: block; width: 100%; height: auto; }
 .in .txt > :nth-child(3) { transition-delay: .65s; }
 .date { font-family: var(--latin); font-size: 13px; letter-spacing: .12em; color: var(--dim); margin: 0 0 14px; }
 .title { font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -0.03em; margin: 0 0 16px; word-break: keep-all; }
-.memo { font-size: 15px; line-height: 1.85; color: #b5b5b5; margin: 0; max-width: 360px; word-break: keep-all; }
+.memo { font-size: 15px; line-height: 1.85; color: #b5b5b5; margin: 0; max-width: 360px; word-break: keep-all; white-space: pre-line; }
 .flip .memo { margin-left: auto; }
 
 /* ---------- closing ---------- */
