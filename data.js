@@ -22,7 +22,7 @@ window.ARCHIVE = {
 
   // 첫 화면
   hero: {
-    image: "",                    // 단체 사진. 예: "photos/group.jpg"
+    image: "photos/img_5193.jpg", // 첫 화면 배경 사진
     title: "조윤사이와 함께한 시간들",
     sub: "2026.02 — 2026.12",
     scrollHint: "Scroll",
